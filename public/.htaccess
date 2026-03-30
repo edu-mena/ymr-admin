@@ -1,0 +1,37 @@
+# /admin18905/.htaccess
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # Define a base da reescrita
+    RewriteBase /admin18905/
+    
+    # Se o ficheiro ou pasta existir, serve normalmente
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+    
+    # Tudo o resto vai para index.html (React Router)
+    RewriteRule ^ index.html [L]
+</IfModule>
+
+# Segurança: Bloquear acesso a ficheiros sensíveis
+<FilesMatch "\.(env|log|sql|sh|ini|bak)$">
+    Require all denied
+</FilesMatch>
+
+# Headers de segurança
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Cache para assets estáticos (melhora performance)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType image/x-icon "access plus 1 year"
+</IfModule>
